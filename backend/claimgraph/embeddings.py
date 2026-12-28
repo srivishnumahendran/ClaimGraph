@@ -7,7 +7,6 @@ the active configuration, and changing it requires `admin reindex`.
 import hashlib
 import json
 import re
-import threading
 from functools import lru_cache
 from typing import Any, ClassVar, Protocol
 
@@ -41,7 +40,7 @@ class OnnxEmbedder:
 
     def __init__(self) -> None:
         import onnxruntime as ort
-        from tokenizers import Tokenizer
+        from tokenizers import Padding, Tokenizer, Truncation
 
         s = get_settings()
         opts = ort.SessionOptions()
@@ -50,15 +49,13 @@ class OnnxEmbedder:
         opts.enable_cpu_mem_arena = False
         self._session = ort.InferenceSession(
             str(s.model_dir / "model.onnx"), opts, providers=["CPUExecutionProvider"])
-        tokenizer: Any = Tokenizer.from_file(str(s.model_dir / "tokenizer.json"))
-        tokenizer.enable_truncation(MAX_TOKENS)
-        tokenizer.enable_padding()
-        self._tokenizer = tokenizer
-        self._lock = threading.Lock()
+        # A compiled tokenizer is immutable, so request threads can share it.
+        self._tokenizer = Tokenizer.from_file(str(s.model_dir / "tokenizer.json")).compile()
+        self._options: Any = {"truncation": Truncation(max_length=MAX_TOKENS),
+                              "padding": Padding(pad_id=0, pad_token="[PAD]")}  # noqa: S106
 
     def documents(self, texts: list[str]) -> np.ndarray:
-        with self._lock:  # the tokenizer's padding state is shared
-            enc = self._tokenizer.encode_batch(texts)
+        enc = self._tokenizer.encode_batch(texts, **self._options)
         ids = np.array([e.ids for e in enc], dtype=np.int64)
         mask = np.array([e.attention_mask for e in enc], dtype=np.int64)
         hidden = self._session.run(None, {

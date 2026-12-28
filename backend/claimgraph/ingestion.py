@@ -7,7 +7,9 @@ configuration, so repeating an attempt cannot duplicate or mix chunks.
 """
 
 import logging
+import os
 from datetime import timedelta
+from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid5
 
@@ -20,11 +22,12 @@ from . import extract
 from .config import get_settings
 from .db import Conn, connect
 from .embeddings import get_embedder, index_config_id, index_settings, passage_input
-from .errors import IngestError
+from .errors import IngestError, where
 from .text import Chunk, chunk_text
 
 log = logging.getLogger("claimgraph.ingestion")
 BATCH = 16
+ALIVE = Path(os.environ.get("CLAIMGRAPH_WORKER_HEARTBEAT", "/tmp/claimgraph-worker"))
 
 
 class LostJob(Exception):
@@ -60,6 +63,7 @@ def claim_job(conn: Conn, owner: str) -> dict[str, Any] | None:
 
 
 def heartbeat(job_id: UUID, owner: str, stage: str) -> None:
+    ALIVE.touch()
     with connect() as conn:
         ok = conn.execute(
             "UPDATE ingest_jobs SET stage = %s, lease_until = now() + %s"
@@ -156,6 +160,11 @@ def ingest_version(job_id: UUID, owner: str) -> int:
     return len(chunks)
 
 
+@flow(name="warm-up", persist_result=False)
+def warm_up() -> None:
+    """Start Prefect's local API before the first upload has to wait for it."""
+
+
 def process(job: dict[str, Any], owner: str) -> str:
     """Run one attempt and record a failure that the user can understand."""
     try:
@@ -169,7 +178,7 @@ def process(job: dict[str, Any], owner: str) -> str:
         code, message, final = e.code, e.message, True
     except Exception as e:
         log.warning("ingest failed version=%s attempt=%d error=%s", job["version_id"],
-                    job["attempts"], type(e).__name__)
+                    job["attempts"], where(e))
         code, message = "internal", "Processing failed unexpectedly. You can retry it."
         final = job["attempts"] >= get_settings().job_max_attempts
     with connect() as conn:

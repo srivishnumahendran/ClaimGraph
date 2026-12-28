@@ -8,12 +8,14 @@ from pypdf import PdfReader, PdfWriter
 
 from claimgraph.citations import find_quote, unmatched_figures
 from claimgraph.diffing import compare
+from claimgraph.embeddings import OnnxEmbedder
 from claimgraph.errors import IngestError
 from claimgraph.extract import extract, sniff
 from claimgraph.retrieval import fuse
 from claimgraph.text import CHUNKER, chunk_text, normalise
 
 DEMO = Path(__file__).parents[2] / "demo_corpus"
+MODEL = Path(__file__).parents[2] / "models/bge-small-en-v1.5/model.onnx"
 
 
 def load(name):
@@ -131,3 +133,17 @@ def test_pdf_reflow_is_not_a_change():
     a = {"text": "One sentence\nhere. Two.", "media_type": "application/pdf"}
     b = {"text": "One\nsentence here. Two.", "media_type": "application/pdf"}
     assert compare(a, b) == []
+
+
+@pytest.mark.skipif(not MODEL.exists(), reason="run scripts/fetch_model.sh to test the real model")
+def test_real_embedding_model():
+    e = OnnxEmbedder()
+    texts = ["Removed files are purged from the recycle bin after two weeks.",
+             "The desktop app is available for macOS.", "word " * 2000]
+    vecs = e.documents(texts)
+    assert vecs.shape == (3, 384)
+    assert abs((vecs ** 2).sum(axis=1) - 1).max() < 1e-4
+    # Padding must not change a result, and meaning must beat unrelated text.
+    assert abs(e.documents(texts[:1])[0] - vecs[0]).max() < 1e-4
+    q = e.query("How long are deleted items kept?")
+    assert q @ vecs[0] > q @ vecs[1] + 0.1

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, message, type Collection, type Doc, type Run, type RunSummary, type SearchHit, type Session } from "./api";
 import type { Draft } from "./App";
 import { RunResult } from "./RunResult";
@@ -45,6 +45,11 @@ export function Investigate({ kind, session, collection, docs, runId, draft, onD
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const ready = readyVersions(docs).length > 0;
+  const result = useRef<HTMLElement>(null);
+  /** On narrow screens the result sits below the form. */
+  const showResult = () => {
+    if (matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() => { void result.current?.scrollIntoView(); });
+  };
 
   const loadHistory = useCallback(
     () => api.get<RunSummary[]>(`runs?collection_id=${collection.id}`).then(setHistory, () => undefined), [collection.id]);
@@ -80,13 +85,13 @@ export function Investigate({ kind, session, collection, docs, runId, draft, onD
     e.preventDefault();
     void guard(async () => onRun((await api.post<{ id: string }>("runs", {
       collection_id: collection.id, kind, question: draft.question, scope: draft.scope,
-    })).id));
+    })).id)).then(showResult);
   };
   const searchOnly = () => guard(async () => {
     const found = await api.post<SearchHit[]>(`collections/${collection.id}/search`, { query: draft.question, scope: draft.scope });
     onRun(null);
     setHits(found);
-  });
+  }).then(showResult);
   const active = run?.status === "queued" || run?.status === "running";
   const empty = !draft.question.trim() || (draft.scope.mode === "versions" && draft.scope.version_ids.length === 0);
   const mine = history.filter((h) => (kind === "claim") === (h.kind === "claim"));
@@ -137,7 +142,7 @@ export function Investigate({ kind, session, collection, docs, runId, draft, onD
           </div>
         )}
       </section>
-      <section className="result" aria-label="Result">
+      <section className="result" aria-label="Result" ref={result}>
         {hits ? <Hits hits={hits} onSource={onSource} />
           : run ? (
             <RunResult run={run} onSource={onSource} onDeleted={() => { onRun(null); void loadHistory(); }} />

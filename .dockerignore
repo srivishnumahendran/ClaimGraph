@@ -1,0 +1,17 @@
+**
+!backend/requirements.txt
+!backend/alembic.ini
+!backend/claimgraph/**
+!backend/migrations/**
+!backend/tests/fake_llm.py
+!demo_corpus/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/**
+!scripts/fetch_model.sh
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+**/__pycache__

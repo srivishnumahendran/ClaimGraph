@@ -13,7 +13,7 @@ ignore = ["S101", "S608", "RUF001", "RUF002", "B008"]
 "tests/*" = ["S", "E402", "RUF007", "RUF012"]
 "claimgraph/embeddings.py" = ["S324"]
 "claimgraph/extract.py" = ["S603"]
-"claimgraph/worker.py" = ["S108"]
+"claimgraph/ingestion.py" = ["S108"]
 "migrations/*" = ["RUF012"]
 
 [tool.mypy]

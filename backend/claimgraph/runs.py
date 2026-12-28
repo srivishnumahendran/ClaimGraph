@@ -13,7 +13,7 @@ from .agent.graph import Investigation, Result
 from .agent.provider import MESSAGES, ProviderError
 from .config import get_settings
 from .db import Conn, connect
-from .errors import AppError
+from .errors import AppError, where
 
 log = logging.getLogger("claimgraph.runs")
 _executor: ThreadPoolExecutor | None = None
@@ -127,7 +127,7 @@ def execute(rid: UUID) -> None:
     except AppError:
         _fail(rid, "internal", inv)
     except Exception as e:
-        log.error("run=%s error=%s", rid, type(e).__name__)
+        log.error("run=%s error=%s", rid, where(e))
         _fail(rid, "internal", inv)
 
 

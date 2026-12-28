@@ -20,7 +20,7 @@ from . import __version__, access, diffing, library, retrieval, runs
 from .config import get_settings
 from .db import close, connect
 from .embeddings import get_embedder, index_config_id, index_settings
-from .errors import AppError
+from .errors import AppError, where
 
 log = logging.getLogger("claimgraph.api")
 COOKIE = "claimgraph_session"
@@ -347,7 +347,7 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(Exception)
     async def unexpected(r: Request, e: Exception) -> JSONResponse:
-        log.error("%s %s failed: %s", r.method, r.url.path, type(e).__name__)
+        log.error("%s %s failed: %s", r.method, r.url.path, where(e))
         return _error(AppError("internal", "Something went wrong. Try again.", 500))
 
     root = APIRouter()

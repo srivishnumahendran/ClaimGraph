@@ -1,0 +1,16 @@
+# Adds the scripted model stand-in for automated browser tests. It is not a real model.
+#   docker compose -p claimgraph-test -f compose.yaml -f deploy/compose.test.yaml up -d
+services:
+  fake-llm:
+    image: claimgraph:${CLAIMGRAPH_TAG:-local}
+    command: ["python", "tests/fake_llm.py", "8099"]
+    networks: [internal]
+    read_only: true
+    mem_limit: 64m
+  app:
+    environment:
+      CLAIMGRAPH_LLM_BASE_URL: http://fake-llm:8099
+      CLAIMGRAPH_MODEL: scripted-test-double
+      CLAIMGRAPH_LLM_PROVIDER_NAME: Scripted test server
+      CLAIMGRAPH_SESSION_RUNS_PER_DAY: "60"
+      CLAIMGRAPH_GLOBAL_RUNS_PER_DAY: "2000"

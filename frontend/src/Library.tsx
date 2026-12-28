@@ -3,6 +3,8 @@ import { api, message, type Collection, type Doc, type Session, type Version } f
 import { day, Modal, Notice, size, versionName } from "./ui";
 
 type Target = { kind: "document" } | { kind: "version"; doc: Doc };
+/** Other failures are about the file itself, so repeating them cannot help. */
+const RETRYABLE = ["internal", "interrupted", "parse_timeout"];
 type Removal = { title: string; detail: string; run: () => Promise<unknown> };
 
 export function Library({ session, collection, collections, docs, refreshDocs, refreshCollections, onSelect, onCompare, onReset }: {
@@ -158,7 +160,7 @@ function VersionRow({ v, demo, onRetry }: { v: Version; demo: boolean; onRetry: 
       {v.error_message && (
         <Notice tone={v.status === "failed" ? "error" : "warn"}>
           {v.error_message}{" "}
-          {v.status === "failed" && !demo && <button type="button" onClick={onRetry}>Retry</button>}
+          {v.status === "failed" && !demo && RETRYABLE.includes(v.error_code ?? "") && <button type="button" onClick={onRetry}>Retry</button>}
         </Notice>
       )}
       {v.notes.map((n) => <Notice key={n} tone="warn">{n}</Notice>)}

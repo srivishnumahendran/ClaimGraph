@@ -179,7 +179,7 @@ ins { background: var(--support-soft); color: #0e4a2d; text-decoration-thickness
 .segmented button { border-radius: 0; }
 .segmented button:first-child { border-radius: 6px 0 0 6px; }
 .segmented button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
-.segmented [aria-pressed="true"] { background: var(--accent); color: #fff; }
+.segmented [aria-pressed="true"], .segmented [aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); color: #fff; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.92rem; }
 .legend svg { margin-right: 8px; vertical-align: middle; }
 .selection { min-height: 42px; color: var(--muted); display: flex; align-items: center; }

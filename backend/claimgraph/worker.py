@@ -5,27 +5,24 @@ import os
 import signal
 import socket
 import time
-from pathlib import Path
 from types import FrameType
 from uuid import uuid4
 
 from .db import close, connect
 from .embeddings import get_embedder
+from .errors import where
 from .library import delete_expired
 
 log = logging.getLogger("claimgraph.worker")
-HEARTBEAT = Path(os.environ.get("CLAIMGRAPH_WORKER_HEARTBEAT", "/tmp/claimgraph-worker"))
-
-
-class Stop(Exception):
-    pass
+# Restarting after this many jobs clears Prefect's temporary run history.
+MAX_JOBS = int(os.environ.get("CLAIMGRAPH_WORKER_MAX_JOBS", "300"))
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     for noisy in ("httpx", "httpcore", "prefect"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
-    from .ingestion import claim_job, process
+    from .ingestion import ALIVE, claim_job, process, warm_up
 
     owner = f"{socket.gethostname()}-{uuid4().hex[:8]}"
     stopping = False
@@ -37,10 +34,11 @@ def main() -> None:
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     get_embedder()
+    warm_up()
     log.info("worker ready owner=%s", owner)
-    next_cleanup = 0.0
-    while not stopping:
-        HEARTBEAT.touch()
+    next_cleanup, jobs = 0.0, 0
+    while not stopping and jobs < MAX_JOBS:
+        ALIVE.touch()
         try:
             if time.monotonic() >= next_cleanup:
                 with connect() as conn:
@@ -52,9 +50,10 @@ def main() -> None:
                 job = claim_job(conn, owner)
             if job:
                 process(job, owner)
+                jobs += 1
                 continue
         except Exception as e:
-            log.warning("worker loop error=%s", type(e).__name__)
+            log.warning("worker loop error=%s", where(e))
             time.sleep(3)
         time.sleep(1)
     close()

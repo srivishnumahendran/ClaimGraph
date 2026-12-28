@@ -12,7 +12,8 @@ export function SourceViewer({ source, onClose }: { source: SourceRef; onClose: 
     api.get<Excerpt>(`versions/${source.version_id}/excerpt?start=${source.start}&end=${source.end}`)
       .then(setData, (e) => setError(message(e)));
   }, [source]);
-  useEffect(() => mark.current?.scrollIntoView({ block: "center" }), [data]);
+  // Braces matter: current browsers return a promise here, and React would call it as clean-up.
+  useEffect(() => { void mark.current?.scrollIntoView({ block: "center" }); }, [data]);
   return (
     <Modal title="Source passage" onClose={onClose} drawer>
       {error && (

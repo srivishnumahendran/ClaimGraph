@@ -1,0 +1,110 @@
+# ClaimGraph: one entry point (app), a background worker and PostgreSQL.
+# Settings come from .env; see .env.example.
+name: claimgraph
+
+x-app: &app
+  image: claimgraph:${CLAIMGRAPH_TAG:-local}
+  build: .
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: &logging
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-env: &env
+  CLAIMGRAPH_DATABASE_URL: postgresql://claimgraph:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/claimgraph
+  CLAIMGRAPH_BASE_PATH: ${CLAIMGRAPH_BASE_PATH:-/claimgraph}
+  CLAIMGRAPH_SESSION_TTL_DAYS: ${CLAIMGRAPH_SESSION_TTL_DAYS:-7}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: claimgraph
+      POSTGRES_DB: claimgraph
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+    volumes: ["pg:/var/lib/postgresql/data"]
+    networks: [internal]
+    shm_size: 64m
+    mem_limit: 256m
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U claimgraph -d claimgraph -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["sh", "-c", "python -m alembic upgrade head && python -m claimgraph.admin seed-demo"]
+    environment: *env
+    networks: [internal]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    mem_limit: 256m
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    <<: *app
+    environment:
+      <<: *env
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAIMGRAPH_AI_ENABLED: ${CLAIMGRAPH_AI_ENABLED:-true}
+      CLAIMGRAPH_MODEL: ${CLAIMGRAPH_MODEL:-claude-opus-5-6}
+      CLAIMGRAPH_EFFORT: ${CLAIMGRAPH_EFFORT:-low}
+      CLAIMGRAPH_LLM_BASE_URL: ${CLAIMGRAPH_LLM_BASE_URL:-}
+      CLAIMGRAPH_LLM_PROVIDER_NAME: ${CLAIMGRAPH_LLM_PROVIDER_NAME:-Anthropic (Claude API)}
+      CLAIMGRAPH_LLM_IS_LOCAL: ${CLAIMGRAPH_LLM_IS_LOCAL:-false}
+      CLAIMGRAPH_LLM_TIMEOUT_S: ${CLAIMGRAPH_LLM_TIMEOUT_S:-60}
+      CLAIMGRAPH_RUN_MAX_SECONDS: ${CLAIMGRAPH_RUN_MAX_SECONDS:-150}
+      CLAIMGRAPH_SESSION_RUNS_PER_DAY: ${CLAIMGRAPH_SESSION_RUNS_PER_DAY:-20}
+      CLAIMGRAPH_GLOBAL_RUNS_PER_DAY: ${CLAIMGRAPH_GLOBAL_RUNS_PER_DAY:-200}
+      CLAIMGRAPH_COOKIE_SECURE: ${CLAIMGRAPH_COOKIE_SECURE:-false}
+    ports: ["127.0.0.1:${CLAIMGRAPH_PORT:-58280}:8080"]
+    networks: [internal, edge]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 640m
+    cpus: 1
+    pids_limit: 128
+    init: true
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request as u; u.urlopen('http://127.0.0.1:8080'+os.environ['CLAIMGRAPH_BASE_PATH'].rstrip('/')+'/ready',timeout=4)"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 3s
+      timeout: 6s
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "claimgraph.worker"]
+    environment: *env
+    networks: [internal]
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 128
+    init: true
+    stop_grace_period: 30s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/claimgraph-worker').st_mtime < 300"]
+      interval: 60s
+      start_period: 90s
+      start_interval: 5s
+      timeout: 5s
+
+networks:
+  internal: { internal: true }
+  edge: {}
+
+volumes:
+  pg: {}

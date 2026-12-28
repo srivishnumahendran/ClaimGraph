@@ -3,7 +3,7 @@
 import json
 from typing import Any
 
-VERSION = "2026-12-28.1"
+VERSION = "2026-12-28.2"
 
 SYSTEM = """\
 You investigate questions using only the document versions the user selected. You work through \

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader, PdfWriter
 
+from claimgraph.agent.provider import written_call
 from claimgraph.citations import find_quote, unmatched_figures
 from claimgraph.diffing import compare
 from claimgraph.embeddings import OnnxEmbedder
@@ -147,3 +148,14 @@ def test_real_embedding_model():
     assert abs(e.documents(texts[:1])[0] - vecs[0]).max() < 1e-4
     q = e.query("How long are deleted items kept?")
     assert q @ vecs[0] > q @ vecs[1] + 0.1
+
+
+@pytest.mark.parametrize("text, name", [
+    ('{"name": "read_passage", "arguments": {"passage": "P1"}}', "read_passage"),
+    ('```json\n{"status": "supported", "statements": []}\n```', "submit_answer"),
+    ('{"name": "delete_everything", "arguments": {}}', None),
+    ('{"name": "read_passage", "arguments": "P1"}', None),
+    ("Status: insufficient {not json}", None), ("plain prose", None), ("[1, 2]", None)])
+def test_written_call_accepts_only_known_tools(text, name):
+    call = written_call(text, {"read_passage", "submit_answer"})
+    assert (call.name if call else None) == name

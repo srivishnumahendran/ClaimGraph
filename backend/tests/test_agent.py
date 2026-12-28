@@ -57,6 +57,14 @@ def test_unverifiable_answers_are_withheld(browser, demo, tag):
     assert run["statements"] == [] and run["notices"]
 
 
+@pytest.mark.parametrize("local, outcome", [(True, "supported"), (False, "insufficient")])
+def test_call_written_as_text_is_read_for_local_models_only(browser, demo, settings, local, outcome):
+    settings.llm_is_local = local
+    run = browser.run(demo, "[written] Is single sign-on included in the Team plan?")
+    assert run["outcome"] == outcome
+    assert names(run, "check") == (["verify citations"] if local else [])
+
+
 def test_only_the_verified_statement_survives(browser, demo):
     run = browser.run(demo, "[partial] What is the price of the Team plan?")
     assert [s["text"] for s in run["statements"]] == ["Good statement."]

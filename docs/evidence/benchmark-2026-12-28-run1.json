@@ -1,0 +1,97 @@
+{
+ "load_average_before": [
+  3.19384765625,
+  3.216796875,
+  2.77099609375
+ ],
+ "idle": {
+  "db": {
+   "current_mib": 31.6,
+   "peak_mib": 38.0,
+   "anon_mib": 10.9,
+   "file_mib": 15.4,
+   "cpu_s": 2.626244
+  },
+  "app": {
+   "current_mib": 340.2,
+   "peak_mib": 354.2,
+   "anon_mib": 325.2,
+   "file_mib": 0.1,
+   "cpu_s": 12.743177
+  },
+  "worker": {
+   "current_mib": 503.5,
+   "peak_mib": 509.7,
+   "anon_mib": 486.2,
+   "file_mib": 5.1,
+   "cpu_s": 34.150231
+  }
+ },
+ "database_before": {
+  "database": 10057395,
+  "chunks_with_indexes": 655360,
+  "chunk_rows": 67
+ },
+ "ingestion": {
+  "documents": 20,
+  "characters": 284128,
+  "chunks": 400,
+  "failed": 0,
+  "seconds": 72.9,
+  "documents_per_minute": 16.5,
+  "chunks_per_second": 5.5
+ },
+ "database_after": {
+  "database": 11441843,
+  "chunks_with_indexes": 1810432,
+  "chunk_rows": 467
+ },
+ "hybrid_search_ms": {
+  "concurrency_1": {
+   "p50": 68.2,
+   "p95": 78.9,
+   "requests_per_second": 17.4,
+   "app_cpu_cores": 1.07
+  },
+  "concurrency_4": {
+   "p50": 207.4,
+   "p95": 307.3,
+   "requests_per_second": 17.8,
+   "app_cpu_cores": 1.07
+  },
+  "concurrency_8": {
+   "p50": 513.0,
+   "p95": 689.4,
+   "requests_per_second": 15.0,
+   "app_cpu_cores": 1.06
+  }
+ },
+ "after_load": {
+  "db": {
+   "current_mib": 70.9,
+   "peak_mib": 77.9,
+   "anon_mib": 41.6,
+   "file_mib": 22.7,
+   "cpu_s": 8.527609
+  },
+  "app": {
+   "current_mib": 346.3,
+   "peak_mib": 354.6,
+   "anon_mib": 331.4,
+   "file_mib": 0.1,
+   "cpu_s": 23.392606
+  },
+  "worker": {
+   "current_mib": 584.3,
+   "peak_mib": 597.9,
+   "anon_mib": 560.1,
+   "file_mib": 7.9,
+   "cpu_s": 97.491909
+  }
+ },
+ "load_average_after": [
+  3.4697265625,
+  3.29052734375,
+  2.83935546875
+ ]
+}

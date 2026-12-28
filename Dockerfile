@@ -12,7 +12,7 @@ COPY scripts/fetch_model.sh /fetch_model.sh
 RUN /fetch_model.sh /model
 
 FROM python:3.12-slim-bookworm AS app
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 MALLOC_ARENA_MAX=2 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app/backend
 COPY backend/requirements.txt ./

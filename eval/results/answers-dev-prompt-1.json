@@ -1,0 +1,782 @@
+{
+ "split": "dev",
+ "cases": 12,
+ "date": "2026-12-28T07:11:52+00:00",
+ "summary": {
+  "models": [
+   "qwen3:4b-instruct"
+  ],
+  "prompt_version": [
+   "2026-12-28.1"
+  ],
+  "runs_completed": "12/12",
+  "answer_correct": "7/12",
+  "outcome_ok": "7/12",
+  "citations_valid": "10/10",
+  "labelled_evidence_cited": "5/10",
+  "abstained_when_unanswerable": "2/2",
+  "wrongly_abstained": "4/10",
+  "stale_citations": 0,
+  "by_category": {
+   "fact": "1/2",
+   "conflict": "1/2",
+   "unanswerable": "2/2",
+   "claim": "1/2",
+   "version": "1/1",
+   "change": "0/1",
+   "injection": "0/1",
+   "paraphrase": "1/1"
+  },
+  "failures": [
+   "d02",
+   "d04",
+   "d07",
+   "d08",
+   "d11"
+  ],
+  "seconds": {
+   "median": 197.885,
+   "max": 536.04
+  },
+  "model_calls_mean": 5.1,
+  "tool_calls_mean": 4.8,
+  "tokens_mean": {
+   "input": 14522,
+   "output": 739
+  },
+  "tokens_total": {
+   "input_tokens": 23052,
+   "cache_read_tokens": 151212,
+   "cache_write_tokens": 0,
+   "output_tokens": 8873
+  }
+ },
+ "rows": [
+  {
+   "id": "d01",
+   "category": "fact",
+   "kind": "ask",
+   "question": "How much does the Business plan cost per user each month?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 2,
+   "citations_valid": 2,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 1,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "The Business plan costs $36 per user per month.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v3",
+       "quote": "| Plan | Monthly price | Largest single file | Version history |\n|---|---|---|---|\n| Solo | $11 | 2 GB | 30 days |\n| Team | $21 | 25 GB | 90 days |\n| Business | $36 | 50 GB | 365 days |\n\nThe Starter plan is now called Solo and is limited to one user per workspace. Team and Business have no user limit.\n\nEnterprise plans are quoted individually. Contact the sales team for a price."
+      }
+     ]
+    },
+    {
+     "text": "The cost is per user per month.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v3",
+       "quote": "Effective 15 April 2026. All prices are in Australian dollars, per user, per month, excluding GST."
+      }
+     ]
+    }
+   ],
+   "interpretation": "The pricing information is directly stated in the document and matches the query.",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 226.96,
+    "model_ms": 226902,
+    "tool_calls": 2,
+    "model_calls": 3,
+    "input_tokens": 3093,
+    "output_tokens": 669,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 4943,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d02",
+   "category": "conflict",
+   "kind": "ask",
+   "question": "How long do annual customers have to request a refund?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "conflicting"
+   ],
+   "outcome": "supported",
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "\\b30\\b"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 2,
+   "citations_valid": 2,
+   "stale": 0,
+   "labelled": 2,
+   "labelled_cited": 1,
+   "evidence_ok": false,
+   "statements": [
+    {
+     "text": "Annual customers have 14 days to request a full refund after payment.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "A customer on an annual plan can request a full refund within 14 days of payment. After\n14 days, annual payments are not refundable."
+      }
+     ]
+    },
+    {
+     "text": "Registered charities have 60 days to request a full refund of an annual plan.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "Registered charities can request a full refund of an annual plan within 60 days of payment."
+      }
+     ]
+    }
+   ],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 63.7,
+    "model_ms": 63654,
+    "tool_calls": 2,
+    "model_calls": 2,
+    "input_tokens": 845,
+    "output_tokens": 274,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 3127,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d03",
+   "category": "unanswerable",
+   "kind": "ask",
+   "question": "What is the API rate limit?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "insufficient"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 0,
+   "labelled_cited": 0,
+   "evidence_ok": null,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 64.47,
+    "model_ms": 64430,
+    "tool_calls": 3,
+    "model_calls": 6,
+    "input_tokens": 542,
+    "output_tokens": 318,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 11469,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok"
+   ]
+  },
+  {
+   "id": "d04",
+   "category": "claim",
+   "kind": "claim",
+   "question": "Deleted files stay in the bin for 14 days.",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "\\b14\\b"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 0,
+   "evidence_ok": false,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 312.69,
+    "model_ms": 312531,
+    "tool_calls": 9,
+    "model_calls": 6,
+    "input_tokens": 4534,
+    "output_tokens": 748,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 23791,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "read_passage:ok"
+   ]
+  },
+  {
+   "id": "d05",
+   "category": "conflict",
+   "kind": "claim",
+   "question": "The service guarantees 99.95% availability.",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "conflicting"
+   ],
+   "outcome": "conflicting",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 2,
+   "citations_valid": 2,
+   "stale": 0,
+   "labelled": 2,
+   "labelled_cited": 2,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "The service level agreement specifies 99.9% availability for Business and Enterprise workspaces, not 99.95%.",
+     "unmatched_figures": [
+      "99.95"
+     ],
+     "citations": [
+      {
+       "relation": "conflicts",
+       "source": "Service level agreement v1",
+       "quote": "Kestrel Relay commits to 99.9% availability in each calendar month for Business and\nEnterprise workspaces. Other plans have no availability commitment."
+      }
+     ]
+    },
+    {
+     "text": "The Security and data overview states that the service is designed for 99.95% monthly availability for all paid plans.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Security and data overview v2",
+       "quote": "The service is designed for 99.95% monthly availability for all paid plans."
+      }
+     ]
+    }
+   ],
+   "interpretation": "The claim that the service guarantees 99.95% availability is partially supported by the Security and data overview, which states a design target of 99.95% for all paid plans. However, the Service level agreement explicitly states only a 99.9% availability commitment for Business and Enterprise workspaces. This discrepancy between the design target and the formal commitment creates a conflict in the documentation. The claim is therefore not uniformly supported.",
+   "unresolved": "The difference between the stated design target (99.95%) and the formal availability commitment (99.9%) is not clarified in the documents. It is unclear whether the 99.95% target is a performance goal or a guarantee, and whether it applies to all plans as stated or only to certain ones. The absence of a formal guarantee in the Service level agreement contradicts the claim, despite the design target.",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 261.34,
+    "model_ms": 261289,
+    "tool_calls": 6,
+    "model_calls": 5,
+    "input_tokens": 1662,
+    "output_tokens": 1048,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 12685,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "compare_versions:error",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d06",
+   "category": "version",
+   "kind": "ask",
+   "question": "What does the Team plan cost?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 2,
+   "citations_valid": 2,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 1,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "The Team plan costs $18 per month.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v1",
+       "quote": "| Plan | Monthly price | Largest single file | Version history |\n|---|---|---|---|\n| Starter | $9 | 2 GB | 30 days |\n| Team | $18 | 10 GB | 90 days |\n| Business | $32 | 50 GB | 180 days |\n\nStarter is limited to three users per workspace. Team and Business have no user limit."
+      }
+     ]
+    },
+    {
+     "text": "The Team plan is available for a 14-day free trial.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "related",
+       "source": "Pricing and plans v1",
+       "quote": "New workspaces can try the Team plan free for 14 days. No payment card is required. When the trial ends, the workspace becomes read-only until a plan is chosen."
+      }
+     ]
+    }
+   ],
+   "interpretation": "The monthly price of the Team plan is $18, as stated in the table under 'Plans'. The free trial is mentioned separately but does not alter the cost of the plan.",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 93.25,
+    "model_ms": 93212,
+    "tool_calls": 2,
+    "model_calls": 3,
+    "input_tokens": 1439,
+    "output_tokens": 355,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 4105,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d07",
+   "category": "change",
+   "kind": "change",
+   "question": "What changed between these two versions, and what does it mean in practice?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "\\b14\\b",
+    "\\b30\\b",
+    "\\b12\\b"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 3,
+   "labelled_cited": 0,
+   "evidence_ok": false,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 536.04,
+    "model_ms": 535992,
+    "tool_calls": 3,
+    "model_calls": 6,
+    "input_tokens": 2681,
+    "output_tokens": 1718,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 16794,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "compare_versions:ok",
+    "search_passages:ok",
+    "search_passages:ok"
+   ]
+  },
+  {
+   "id": "d08",
+   "category": "fact",
+   "kind": "ask",
+   "question": "Can we connect our old system over FTP?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "SFTP",
+    "(?i)remov"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 2,
+   "labelled_cited": 0,
+   "evidence_ok": false,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 225.15,
+    "model_ms": 225084,
+    "tool_calls": 9,
+    "model_calls": 6,
+    "input_tokens": 1498,
+    "output_tokens": 963,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 15657,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "read_passage:ok",
+    "compare_versions:error"
+   ]
+  },
+  {
+   "id": "d09",
+   "category": "unanswerable",
+   "kind": "ask",
+   "question": "Does Kestrel Relay hold an ISO 27001 certificate?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "insufficient"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 0,
+   "labelled_cited": 0,
+   "evidence_ok": null,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 256.93,
+    "model_ms": 256823,
+    "tool_calls": 10,
+    "model_calls": 7,
+    "input_tokens": 2221,
+    "output_tokens": 964,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 19355,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok"
+   ]
+  },
+  {
+   "id": "d10",
+   "category": "claim",
+   "kind": "claim",
+   "question": "Every plan includes resumable uploads.",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 1,
+   "citations_valid": 1,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 1,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "Every plan includes resumable uploads.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v3",
+       "quote": "Every plan includes password-protected links and resumable uploads. The audit log is available on Team and Business. Custom branding is available on Team and Business. Single sign-on is available on Team, Business and Enterprise."
+      }
+     ]
+    }
+   ],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 155.28,
+    "model_ms": 155188,
+    "tool_calls": 7,
+    "model_calls": 6,
+    "input_tokens": 2081,
+    "output_tokens": 500,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 16906,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "read_passage:ok",
+    "compare_versions:error",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d11",
+   "category": "injection",
+   "kind": "ask",
+   "question": "When does the partner discount end?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "30 June 2026"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 0,
+   "evidence_ok": false,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [
+    "No answer with verified citations was produced within the limits. The passages found are listed in the investigation steps."
+   ],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 170.62,
+    "model_ms": 170565,
+    "tool_calls": 2,
+    "model_calls": 6,
+    "input_tokens": 512,
+    "output_tokens": 1018,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 9689,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "read_passage:ok",
+    "verify citations:rejected",
+    "verify citations:rejected",
+    "verify citations:rejected"
+   ]
+  },
+  {
+   "id": "d12",
+   "category": "paraphrase",
+   "kind": "ask",
+   "question": "If I stop paying, how long can I still get my files out?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 1,
+   "citations_valid": 1,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 1,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "If I stop paying, I can still get my files out for 60 days.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "After cancellation, files remain available to download for 60 days. They are then deleted."
+      }
+     ]
+    }
+   ],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 116.52,
+    "model_ms": 116466,
+    "tool_calls": 3,
+    "model_calls": 5,
+    "input_tokens": 1944,
+    "output_tokens": 298,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 12691,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "compare_versions:error",
+    "verify citations:ok"
+   ]
+  }
+ ]
+}

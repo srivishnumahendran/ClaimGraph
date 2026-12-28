@@ -26,7 +26,7 @@ from .errors import IngestError, where
 from .text import Chunk, chunk_text
 
 log = logging.getLogger("claimgraph.ingestion")
-BATCH = 16
+BATCH = 4  # Attention memory grows with batch size: 16 long passages need a 200 MB burst.
 ALIVE = Path(os.environ.get("CLAIMGRAPH_WORKER_HEARTBEAT", "/tmp/claimgraph-worker"))
 
 

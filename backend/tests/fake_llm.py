@@ -103,6 +103,8 @@ class Handler(BaseHTTPRequestHandler):
         if m := re.search(r"\[slow (\d+)\]", first):
             time.sleep(int(m[1]))
         action = plan(body["messages"])
+        if "[written]" in first and action[0] == "submit_answer":
+            action = "My answer:\n" + json.dumps({"name": action[0], "arguments": action[1]})
         refusal = "[refuse]" in first
         content = [{"type": "text", "text": action}] if isinstance(action, str) else [
             {"type": "tool_use", "id": f"toolu_{len(body['messages'])}", "name": action[0],

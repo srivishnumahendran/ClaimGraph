@@ -4,10 +4,12 @@
 the Messages API, such as a local Ollama. No other provider code exists.
 """
 
+import json
 import time
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any
+from uuid import uuid4
 
 import anthropic
 
@@ -58,6 +60,23 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic(api_key=key, max_retries=s.llm_max_retries, **kwargs)
 
 
+def written_call(text: str, names: set[str]) -> ToolCall | None:
+    """Read a tool call that a small local model wrote as JSON text instead of making it."""
+    start, end = text.find("{"), text.rfind("}")
+    try:
+        data = json.loads(text[start:end + 1]) if start >= 0 else None
+    except ValueError:
+        return None
+    if not isinstance(data, dict):
+        return None
+    name, args = data.get("name"), data.get("arguments")
+    if "status" in data and "statements" in data:
+        name, args = "submit_answer", data
+    if name not in names or not isinstance(args, dict):
+        return None
+    return ToolCall(f"toolu_{uuid4().hex}", name, args)
+
+
 def complete(system: str, messages: list[Any], tools: list[dict[str, Any]], timeout: float,
              max_tokens: int) -> Reply:
     s = get_settings()
@@ -90,10 +109,17 @@ def complete(system: str, messages: list[Any], tools: list[dict[str, Any]], time
     if r.stop_reason == "refusal":
         raise ProviderError("declined")
     u = r.usage
+    content: list[Any] = list(r.content)
+    text = "".join(b.text for b in r.content if b.type == "text")
+    calls = [ToolCall(b.id, b.name, b.input) for b in r.content if b.type == "tool_use"]
+    if not calls and s.llm_is_local and (c := written_call(text, {t["name"] for t in tools})):
+        # It goes through the same checks as any other call.
+        calls = [c]
+        content = [{"type": "tool_use", "id": c.id, "name": c.name, "input": c.input}]
     return Reply(
-        content=list(r.content),
-        tool_calls=[ToolCall(b.id, b.name, b.input) for b in r.content if b.type == "tool_use"],
-        text="".join(b.text for b in r.content if b.type == "text"),
+        content=content,
+        tool_calls=calls,
+        text=text,
         # Tool inputs are only trustworthy when the turn ended normally.
         complete=r.stop_reason in ("tool_use", "end_turn", "stop_sequence"),
         model=r.model,

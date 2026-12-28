@@ -14,8 +14,8 @@ from .errors import where
 from .library import delete_expired
 
 log = logging.getLogger("claimgraph.worker")
-# Restarting after this many jobs clears Prefect's temporary run history.
-MAX_JOBS = int(os.environ.get("CLAIMGRAPH_WORKER_MAX_JOBS", "300"))
+# Memory grows by about 1 MiB per job in Prefect's temporary run history. Restarting clears it.
+MAX_JOBS = int(os.environ.get("CLAIMGRAPH_WORKER_MAX_JOBS", "100"))
 
 
 def main() -> None:

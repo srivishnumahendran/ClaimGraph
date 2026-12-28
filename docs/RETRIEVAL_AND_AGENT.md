@@ -78,5 +78,7 @@ treat it as a password.
 ## Changing the model
 
 Set `CLAIMGRAPH_MODEL` to any Messages API model id. `CLAIMGRAPH_LLM_BASE_URL` can point to another
-server that speaks the same API, such as a local Ollama. Results differ between models, so run the
+server that speaks the same API, such as a local Ollama. Small local models sometimes write a tool call as JSON
+text instead of making it. With `CLAIMGRAPH_LLM_IS_LOCAL=true` the app reads such text as the call it describes,
+for the four known functions only, and applies the same checks. Results differ between models, so run the
 evaluation again after a change.

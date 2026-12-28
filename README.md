@@ -67,7 +67,13 @@ scripts/check_stack.sh                     # container checks on a disposable st
 ```
 
 Browser journeys are in `frontend/e2e/`. CI uses a scripted model server, never a paid API. Scripted answers
-test the workflow, not answer quality. The live-model results are in [Evaluation](docs/EVALUATION.md).
+test the workflow, not answer quality.
+
+## How well it works
+
+On 30 held-out synthetic cases, a small local model (`qwen3:4b-instruct`) answered 22 correctly, and all 57 of its
+citations matched the stored text. Claude, the default model, has not been tested yet. The test set is small and was written by the
+AI assistant that built the project. [Evaluation](docs/EVALUATION.md) lists every failure.
 
 ## Two additions beyond the core
 

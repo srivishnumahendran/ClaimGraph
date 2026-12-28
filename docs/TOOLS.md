@@ -33,7 +33,7 @@ Versions are pinned in `backend/requirements.txt`, `frontend/package-lock.json` 
 | Ruff, mypy | Lint and type checks |
 | ReportLab | Generates the synthetic PDFs |
 | GitHub Actions, gitleaks | CI and secret scanning |
-| Ollama | Optional local model server. Used for the first live-model trials |
+| Ollama | Optional local model server. Ran `qwen3:4b-instruct` for the recorded live evaluation |
 
 ## Not used
 

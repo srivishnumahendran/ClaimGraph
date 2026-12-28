@@ -1,6 +1,6 @@
 # Resource requirements
 
-**Status: provisional** until the answer measurements are added. Values marked *pending* are unknown, not zero.
+**Status: ready for consolidation.** Measured on a laptop, not on a server. Values marked *unknown* were not measured and are not zero.
 
 ## Environment
 
@@ -28,7 +28,12 @@ model and Prefect's local server.
 - The first benchmark found a fault. The worker reached its 768 MiB limit because it embedded 16 passages at once.
   It now embeds 4 at once. The earlier result is kept in `docs/evidence/`.
 - The one-off `migrate` container has a 256 MiB limit and then exits.
-- Answering questions with the live agent was not part of this run. App memory while answering: pending.
+- **While answering questions:** the app process peaked at 421 MiB over 30 live questions, one at a time. With the worker and
+  database peaks above, that makes about 1,124 MiB. Two questions at once were not measured.
+- During that live run the app container also touched its 640 MiB limit, with no process killed. A debugging process
+  had been started inside the container and loaded a second copy of the embedding model. Repeating that
+  reproduced the limit. In a clean container,
+  one live question peaked at 359 MiB and never reached the limit.
 
 ## Speed and CPU
 
@@ -44,7 +49,20 @@ Search throughput levels off at 15 to 19 requests a second, because embedding ea
 app's 1 CPU. Inside the app, without HTTP and with a smaller corpus, the median was 1.8 ms for lexical,
 15.5 ms for semantic and 17.7 ms for hybrid search.
 
-Two investigations and one ingestion job can run at a time. Answer latency: pending.
+Two investigations and one ingestion job can run at a time.
+
+### Answers
+
+30 held-out questions, one at a time, with `qwen3:4b-instruct` on this laptop's CPU:
+
+| Per question | Median | Mean | Maximum |
+|---|---|---|---|
+| Total time | 136 s | 175 s | 377 s |
+| Time outside the model (search, checks, database) | | | 0.13 s |
+| Input / output tokens | | 12,186 / 558 | |
+
+The local model server ran outside the containers and is not part of the planned deployment. Answer time with
+Claude is **unknown**, because no API key was available.
 
 ## Storage
 
@@ -68,8 +86,9 @@ million input tokens and US$20 per million output tokens (price table dated 10 D
 deploying).
 
 - **Ceiling for one investigation:** 90,000 input and 16,000 output tokens is about **US$0.68**, before
-  caching discounts or cache-write charges. Typical use should be far lower, but it has not been measured with
-  this model.
+  caching discounts or cache-write charges.
+- **Rough typical cost:** about **US$0.06**, if Claude used the same number of tokens as the local model did. That is an
+  assumption. Claude's token use has not been measured, and its thinking tokens would add to it.
 - **Ceiling for one day at the default limit of 200 investigations:** about US$136. The request limits therefore
   do **not** protect a budget of A$60 a month, which is shared by all projects. Lower
   `CLAIMGRAPH_GLOBAL_RUNS_PER_DAY` and set a spend limit with the provider before any public deployment.
@@ -78,7 +97,7 @@ deploying).
 
 | | Memory | CPU | Disk |
 |---|---|---|---|
-| Measured peak, 40 documents | 1.04 GiB | about 1 core | 1.9 GB of images plus data |
+| Measured peak, 40 documents, plus the app's peak while answering | 1.10 GiB | about 1 core | 1.9 GB of images plus data |
 | Recommended | 1.7 GiB, the sum of the container limits | 2 vCPU | 10 GB, including the 2 GB upload quota, logs and an earlier image |
 
 The recommendation is an estimate from these measurements. Keep the container limits so that ClaimGraph cannot take

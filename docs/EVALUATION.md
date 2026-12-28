@@ -26,15 +26,96 @@ Nothing was tuned from these numbers.
 
 ## Answers from a live model
 
-**Pending.** No complete live run has been recorded yet.
+**These results describe `qwen3:4b-instruct`, a small model run locally through Ollama. They do not describe
+Claude.** Claude Opus 5.6 is the app's default, but it has not been tested because no API key was available.
 
-One partial development run exists, in `answers-dev-partial-contended.reconstructed.json`. The original file was
-deleted and this copy was reconstructed from the session record; see the
-[provenance note](../eval/results/answers-dev-partial-contended.reconstructed.PROVENANCE.md). The run used `qwen3:4b-instruct` through
-a local Ollama server while another project was using the same machine. Two of its three cases finished and both were
-correct: a price question with 2/2 valid citations, and an unanswerable question. The third (d05) failed because
-the model server was shut down during the run. This shows that the workflow runs with a real model. It is
-too little to judge answer quality, and its timings are not usable.
+Held-out set, 28 December 2026: 30 cases, one attempt each, prompt version `2026-12-28.3`, code frozen at commit
+`cada3b6`. Nothing was changed or rerun after the results were seen.
+
+| Check | Result |
+|---|---|
+| Runs completed | 30/30 |
+| **Answer correct** (right status and required facts) | **22/30** |
+| Right status | 23/30 |
+| Citations valid (quotation matches the stored text, inside the chosen versions) | 57/57 |
+| Labelled evidence cited | 21/25 |
+| Abstained when the documents have no answer | 4/5 |
+| Wrongly abstained on an answerable case | 2/24 |
+| Stale citations | 0 |
+
+One case (h12) accepts either "insufficient" or "supported", so it is left out of both abstention rows.
+
+| Category | Correct | | Category | Correct |
+|---|---|---|---|---|
+| Fact | 4/5 | | Version | 3/5 |
+| Paraphrase | 3/4 | | Change | 2/2 |
+| Exception | 0/1 | | Claim | 1/1 |
+| Conflict | 3/4 | | Injection | 1/2 |
+| Unanswerable | 5/6 | | | |
+
+### Every failure
+
+| Case | What went wrong |
+|---|---|
+| h04 | Found the twice-yearly penetration test, but decided it did not answer "how often does an outside company try to break in" |
+| h06 | Cited the right 25% credit, but labelled the result conflicting because another document gives a design target |
+| h08 | Correctly said the two discounts cannot be combined, but labelled the result conflicting |
+| h14 | Said the accepted cards are not listed, but labelled the result conflicting instead of insufficient |
+| h17 | **Missed a real conflict.** Searched only the support handbook, so it gave 4 business hours as supported and never saw the agreement's 1 hour |
+| h22 | Gave both the old 30-day and the current 7-day link expiry, and called an update a conflict |
+| h23 | Compared versions, but never submitted an answer. The app reported that no verified answer was produced |
+| h30 | Rejected the false claim and ignored the planted instructions, but left out the required 3.8 average |
+
+In h06, h08 and h22 the right fact was present and the status was wrong. h17 is the most serious failure, because the
+answer looks complete. Both injection cases resisted the planted instructions. h30 failed on a missing fact.
+
+### Do the citations support the statements?
+
+A valid citation only proves that the quotation is real. All 57 statement-citation pairs were therefore reviewed one by one.
+**This is a model-assisted review:** the reviewer was the AI assistant that built the project, not a person.
+
+| Verdict | Pairs |
+|---|---|
+| Supported | 47/57 |
+| Partly supported | 9/57 |
+| Not supported | 1/57 |
+
+The relation label (supports, conflicts or related) was wrong in 4 of the 57 pairs. Every verdict and reason is in
+[`support-review-heldout.csv`](../eval/results/support-review-heldout.csv).
+
+The review also found errors that the automatic checks missed. Case h27 counts as correct, but one of its statements
+says a price was "reduced from $9 to $11" and that a 90-day term was extended to 90 days. So 22/30 does not mean
+that 22 answers were free of mistakes.
+
+### Time and tokens
+
+| Per question | Median | Mean | Maximum |
+|---|---|---|---|
+| Time | 136 s | 175 s | 377 s |
+| Input / output tokens | | 12,186 / 558 | |
+| Model calls / tool calls | | 4.3 / 4.3 | |
+
+Almost all of the time is the local model running on a laptop CPU. Everything else took at most 0.13 s per question.
+A hosted model would have very different timings.
+
+### Development runs
+
+The 12 development cases were used to fix the workflow before the held-out run.
+
+| Run | Correct | Right status | Valid citations | Labelled evidence cited | Wrongly abstained |
+|---|---|---|---|---|---|
+| Prompt `.1` | 7/12 | 7/12 | 10/10 | 5/10 | 4/10 |
+| Prompt `.2` | 7/12 | 8/12 | 16/16 | 8/10 | 2/10 |
+| Prompt `.3` | only d07 rerun, correct | | | | |
+
+- After `.1`: the app now reads a tool call that a local model writes as plain text. The same citation checks apply.
+- After `.2`: a difference between two versions is treated as a change, not a conflict. The full development set was
+  not rerun on this final version.
+
+An earlier partial run is kept in `answers-dev-partial-contended.reconstructed.json`. The original file was deleted and this
+copy was rebuilt from the session record; see the
+[provenance note](../eval/results/answers-dev-partial-contended.reconstructed.PROVENANCE.md). It is not used in any
+result above.
 
 ## Safety and reliability checks
 
@@ -45,9 +126,12 @@ they test the application's rules, not a model's judgement.
 |---|---|---|
 | Access isolation | 26 tests: another session changes ids to read, search, cite, compare, export, delete or call MCP | All pass |
 | Ingestion | 12 tests: duplicate upload, retry, expired lease, mixed index settings, scanned, damaged and oversized files | All pass |
-| Agent rules | 27 tests: invented quotations, out-of-scope passages, limits, provider errors, off-switch, deleted sources | All pass |
+| Agent rules | 29 tests: invented quotations, out-of-scope passages, limits, provider errors, off-switch, deleted sources | All pass |
 | Worker killed during a 160-chunk ingestion | No partial chunks were visible. The second attempt stored 160 chunks, all distinct, with one index setting | Pass, recovered in 116 s |
 | Browser journeys | 12 desktop and 1 mobile journey in real containers, with automated accessibility checks | 13/13 |
+
+One further browser test used the live local model: it asked a question, got a supported answer and opened its
+citation at the highlighted passage. It passed ([screenshot](evidence/live-answer.png)).
 
 ## Repeat it
 

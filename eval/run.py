@@ -1,7 +1,8 @@
 """Evaluation runner. See PROTOCOL.md.
 
   python eval/run.py retrieval dev|heldout
-  python eval/run.py answers dev|heldout --url http://127.0.0.1:8080/claimgraph [--only d01,d02]
+  python eval/run.py answers dev|heldout --url http://127.0.0.1:8080/claimgraph
+      [--only d01,d02] [--resume]
 
 Needs direct database access (CLAIMGRAPH_DATABASE_URL) to check labels and stored text.
 """
@@ -24,9 +25,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "backend"))
 
 from claimgraph import library, retrieval  # noqa: E402
+from claimgraph.access import find_session  # noqa: E402
 from claimgraph.admin import DEMO_ID  # noqa: E402
 from claimgraph.api import COOKIE  # noqa: E402
-from claimgraph.access import find_session  # noqa: E402
 from claimgraph.db import close, connect  # noqa: E402
 
 FIXTURES = {"fixtures-dev": "partner-note.txt", "fixtures-heldout": "pilot-feedback.md"}
@@ -215,11 +216,18 @@ def main() -> None:
     p.add_argument("--only", default="")
     p.add_argument("--parallel", type=int, default=2)
     p.add_argument("--out", default="")
+    p.add_argument("--resume", action="store_true",
+                   help="keep the answers already in the output file and run only the missing cases")
     a = p.parse_args()
+    target = HERE / "results" / f"{a.out or f'{a.what}-{a.split}'}.json"
     cases = json.loads((HERE / f"{a.split}.json").read_text())
     if a.only:
         cases = [c for c in cases if c["id"] in a.only.split(",")]
-    result: dict[str, Any] = {"split": a.split, "cases": len(cases),
+    kept: list[dict[str, Any]] = []
+    if a.resume and a.what == "answers" and target.exists():
+        kept = json.loads(target.read_text())["rows"]
+        cases = [c for c in cases if c["id"] not in {r["id"] for r in kept}]
+    result: dict[str, Any] = {"split": a.split, "cases": len(kept) + len(cases),
                               "date": datetime.now(UTC).isoformat(timespec="seconds")}
     if a.what == "retrieval":
         result["modes"] = evaluate_retrieval(cases, a.url)
@@ -229,12 +237,11 @@ def main() -> None:
         with ThreadPoolExecutor(a.parallel) as pool:  # one active run per session
             parts = pool.map(lambda i: [answer(clients[i], c) for c in cases[i::a.parallel]],
                              range(a.parallel))
-        rows = sorted((r for part in parts for r in part), key=lambda r: r["id"])
+        rows = sorted([*kept, *(r for part in parts for r in part)], key=lambda r: r["id"])
         shown = summarise(rows)
         result |= {"summary": shown, "rows": rows}
-    name = a.out or f"{a.what}-{a.split}"
-    (HERE / "results").mkdir(exist_ok=True)
-    (HERE / "results" / f"{name}.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps(result, indent=1, ensure_ascii=False))
     print(json.dumps(shown, indent=1))
     close()
 

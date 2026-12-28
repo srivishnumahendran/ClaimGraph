@@ -28,7 +28,9 @@ Nothing was tuned from these numbers.
 
 **Pending.** No complete live run has been recorded yet.
 
-One partial development run exists, in `answers-dev-partial-contended.json`. It used `qwen3:4b-instruct` through
+One partial development run exists, in `answers-dev-partial-contended.reconstructed.json`. The original file was
+deleted and this copy was reconstructed from the session record; see the
+[provenance note](../eval/results/answers-dev-partial-contended.reconstructed.PROVENANCE.md). The run used `qwen3:4b-instruct` through
 a local Ollama server while another project was using the same machine. Two of its three cases finished and both were
 correct: a price question with 2/2 valid citations, and an unanswerable question. The third (d05) failed because
 the model server was shut down during the run. This shows that the workflow runs with a real model. It is

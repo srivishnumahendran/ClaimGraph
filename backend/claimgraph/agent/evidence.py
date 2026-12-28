@@ -246,7 +246,9 @@ class Ledger:
         if sub.status == "supported":
             if "supports" not in relations:
                 out.append("Status supported needs a citation with relation supports.")
-            if "conflicts" in relations:
+            if "conflicts" in relations and self.kind == "change":
+                out.append("Two versions differing is not a conflict. Mark both relations supports.")
+            elif "conflicts" in relations:
                 out.append("A citation is marked conflicts, so the status must be conflicting, or"
                            " correct that relation.")
         if sub.status == "conflicting":

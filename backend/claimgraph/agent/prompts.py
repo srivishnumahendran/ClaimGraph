@@ -3,7 +3,7 @@
 import json
 from typing import Any
 
-VERSION = "2026-12-28.2"
+VERSION = "2026-12-28.3"
 
 SYSTEM = """\
 You investigate questions using only the document versions the user selected. You work through \
@@ -40,7 +40,9 @@ KIND_GUIDANCE = {
              " CLAIM: supports, conflicts or related. If any passage contradicts the claim, the"
              " status is conflicting. If the claim has several parts, every part needs support.",
     "change": "Explain what changed between the two selected versions and what it means in"
-              " practice. Use compare_versions first. Cite passages from both versions.",
+              " practice. Use compare_versions first. Cite passages from both versions. The versions"
+              " differing is the change itself, not conflicting evidence: use status supported and"
+              " relation supports for both.",
 }
 
 

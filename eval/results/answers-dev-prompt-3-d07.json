@@ -1,0 +1,142 @@
+{
+ "split": "dev",
+ "cases": 1,
+ "date": "2026-12-28T08:04:36+00:00",
+ "summary": {
+  "models": [
+   "qwen3:4b-instruct"
+  ],
+  "prompt_version": [
+   "2026-12-28.3"
+  ],
+  "runs_completed": "1/1",
+  "answer_correct": "1/1",
+  "outcome_ok": "1/1",
+  "citations_valid": "6/6",
+  "labelled_evidence_cited": "1/1",
+  "abstained_when_unanswerable": "0/0",
+  "wrongly_abstained": "0/1",
+  "stale_citations": 0,
+  "by_category": {
+   "change": "1/1"
+  },
+  "failures": [],
+  "seconds": {
+   "median": 579.97,
+   "max": 579.97
+  },
+  "model_calls_mean": 7,
+  "tool_calls_mean": 4,
+  "tokens_mean": {
+   "input": 22571,
+   "output": 1495
+  },
+  "tokens_total": {
+   "input_tokens": 2393,
+   "cache_read_tokens": 20178,
+   "cache_write_tokens": 0,
+   "output_tokens": 1495
+  }
+ },
+ "rows": [
+  {
+   "id": "d07",
+   "category": "change",
+   "kind": "change",
+   "question": "What changed between these two versions, and what does it mean in practice?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 6,
+   "citations_valid": 6,
+   "stale": 0,
+   "labelled": 3,
+   "labelled_cited": 3,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "In practice, the refund window for annual plans was reduced from 30 days to 14 days under the new policy, but annual plans purchased before 1 February 2026 retain the 30-day window, ensuring continuity for existing customers.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v1",
+       "quote": "A customer on an annual plan can request a full refund within 30 days of payment. After\n30 days, annual payments are not refundable."
+      },
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "A customer on an annual plan can request a full refund within 14 days of payment. After\n14 days, annual payments are not refundable.\nAnnual plans bought before 1 February 2026 keep the earlier 30-day refund period."
+      }
+     ]
+    },
+    {
+     "text": "In practice, the threshold for service unavailability that triggers a refund has been reduced from 24 hours to 12 hours, meaning customers are now eligible for a refund after a shorter period of disruption.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v1",
+       "quote": "If the service is unavailable for more than 24 hours in a row, affected customers can\nrequest a refund for the days lost, whatever plan they are on."
+      },
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "If the service is unavailable for more than 12 hours in a row, affected customers can\nrequest a refund for the days lost, whatever plan they are on."
+      }
+     ]
+    },
+    {
+     "text": "In practice, the new policy introduces a provision allowing registered charities to request a full refund of an annual plan within 60 days of payment, which was not present in the previous version.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v1",
+       "quote": "If the service is unavailable for more than 24 hours in a row, affected customers can\nrequest a refund for the days lost, whatever plan they are on."
+      },
+      {
+       "relation": "supports",
+       "source": "Refund and cancellation policy v2",
+       "quote": "Registered charities can request a full refund of an annual plan within 60 days of payment."
+      }
+     ]
+    }
+   ],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 579.97,
+    "model_ms": 578769,
+    "tool_calls": 4,
+    "model_calls": 7,
+    "input_tokens": 2393,
+    "output_tokens": 1495,
+    "prompt_version": "2026-12-28.3",
+    "cache_read_tokens": 20178,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "compare_versions:ok",
+    "search_passages:ok",
+    "verify citations:rejected",
+    "verify citations:rejected",
+    "read_passage:ok",
+    "read_passage:ok",
+    "verify citations:ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "split": "dev",
+ "cases": 3,
+ "date": "2026-12-28T01:54:13+00:00",
+ "summary": {
+  "models": [
+   "qwen3:4b-instruct"
+  ],
+  "prompt_version": [
+   "2026-12-28.1"
+  ],
+  "runs_completed": "2/3",
+  "answer_correct": "2/3",
+  "outcome_ok": "2/3",
+  "citations_valid": "2/2",
+  "labelled_evidence_cited": "1/2",
+  "abstained_when_unanswerable": "1/1",
+  "wrongly_abstained": "0/2",
+  "stale_citations": 0,
+  "by_category": {
+   "fact": "1/1",
+   "unanswerable": "1/1",
+   "conflict": "0/1"
+  },
+  "failures": [
+   "d05"
+  ],
+  "seconds": {
+   "median": 152.84,
+   "max": 388.42
+  },
+  "model_calls_mean": 3,
+  "tool_calls_mean": 2.7,
+  "tokens_mean": {
+   "input": 7169,
+   "output": 322
+  },
+  "tokens_total": {
+   "input_tokens": 4946,
+   "cache_read_tokens": 16562,
+   "cache_write_tokens": 0,
+   "output_tokens": 965
+  }
+ },
+ "rows": [
+  {
+   "id": "d01",
+   "category": "fact",
+   "kind": "ask",
+   "question": "How much does the Business plan cost per user each month?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "supported"
+   ],
+   "outcome": "supported",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 2,
+   "citations_valid": 2,
+   "stale": 0,
+   "labelled": 1,
+   "labelled_cited": 1,
+   "evidence_ok": true,
+   "statements": [
+    {
+     "text": "The Business plan costs $36 per user per month.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v3",
+       "quote": "| Plan | Monthly price | Largest single file | Version history |\n|---|---|---|---|\n| Solo | $11 | 2 GB | 30 days |\n| Team | $21 | 25 GB | 90 days |\n| Business | $36 | 50 GB | 365 days |\n\nThe Starter plan is now called Solo and is limited to one user per workspace. Team and Business have no user limit.\n\nEnterprise plans are quoted individually. Contact the sales team for a price."
+      }
+     ]
+    },
+    {
+     "text": "All prices are in Australian dollars, per user, per month, excluding GST.",
+     "unmatched_figures": [],
+     "citations": [
+      {
+       "relation": "supports",
+       "source": "Pricing and plans v3",
+       "quote": "Effective 15 April 2026. All prices are in Australian dollars, per user, per month, excluding GST."
+      }
+     ]
+    }
+   ],
+   "interpretation": "The cost of $36 is explicitly stated for the Business plan in the pricing table and is consistent with the per-user, per-month pricing structure described in the document.",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 388.42,
+    "model_ms": 388350,
+    "tool_calls": 2,
+    "model_calls": 3,
+    "input_tokens": 3092,
+    "output_tokens": 619,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 4866,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d03",
+   "category": "unanswerable",
+   "kind": "ask",
+   "question": "What is the API rate limit?",
+   "status": "done",
+   "error_code": null,
+   "expected": [
+    "insufficient"
+   ],
+   "outcome": "insufficient",
+   "outcome_ok": true,
+   "facts_ok": true,
+   "missing_facts": [],
+   "forbidden": [],
+   "correct": true,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 0,
+   "labelled_cited": 0,
+   "evidence_ok": null,
+   "statements": [],
+   "interpretation": "",
+   "unresolved": "",
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 152.84,
+    "model_ms": 152715,
+    "tool_calls": 3,
+    "model_calls": 5,
+    "input_tokens": 1263,
+    "output_tokens": 203,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 10680,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok",
+    "verify citations:ok"
+   ]
+  },
+  {
+   "id": "d05",
+   "category": "conflict",
+   "kind": "claim",
+   "question": "The service guarantees 99.95% availability.",
+   "status": "failed",
+   "error_code": "unavailable",
+   "expected": [
+    "conflicting"
+   ],
+   "outcome": null,
+   "outcome_ok": false,
+   "facts_ok": false,
+   "missing_facts": [
+    "99\\.9\\b"
+   ],
+   "forbidden": [],
+   "correct": false,
+   "citations": 0,
+   "citations_valid": 0,
+   "stale": 0,
+   "labelled": 2,
+   "labelled_cited": 0,
+   "evidence_ok": false,
+   "statements": [],
+   "interpretation": null,
+   "unresolved": null,
+   "notices": [],
+   "usage": {
+    "models": [
+     "qwen3:4b-instruct"
+    ],
+    "seconds": 67.67,
+    "model_ms": 67624,
+    "tool_calls": 3,
+    "model_calls": 1,
+    "input_tokens": 591,
+    "output_tokens": 143,
+    "prompt_version": "2026-12-28.1",
+    "cache_read_tokens": 1016,
+    "cache_write_tokens": 0
+   },
+   "actions": [
+    "search_passages:ok",
+    "search_passages:ok",
+    "search_passages:ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+Synthetic demonstration document. Kestrel Relay is a fictional service.
+
+MIGRATION FAQ
+For customers moving to Kestrel Relay from another service. 6 May 2026.
+
+How do I bring my existing files across?
+Use the import assistant in workspace settings. It copies files from a
+connected cloud drive and keeps folder names. It does not copy comments or
+sharing permissions.
+
+How large can each file be?
+On the Team plan, each file can be up to 10 GB. On Business, each file can be
+up to 50 GB. Larger files are skipped and listed in the import report.
+
+How long does an import take?
+Most imports of 100 GB finish within one day. You can keep working while an
+import runs.
+
+Can I import from an FTP server?
+Not directly. The FTP gateway was removed in release 4.0. Set up the SFTP
+connector and point your old system at it.
+
+Will old share links keep working?
+No. Links from your previous service stop working when you close that account.
+Create new links in Kestrel Relay and send them to your contacts.

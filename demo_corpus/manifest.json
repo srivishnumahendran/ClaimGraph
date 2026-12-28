@@ -1,0 +1,101 @@
+{
+  "name": "Kestrel Relay (synthetic demo)",
+  "description": "Pricing, policies, release notes and support guidance for a fictional file-transfer service. All content is invented for demonstration.",
+  "documents": [
+    {
+      "title": "Pricing and plans",
+      "versions": [
+        {
+          "file": "pricing-2025-02.md",
+          "label": "February 2025",
+          "date": "2025-02-03"
+        },
+        {
+          "file": "pricing-2025-09.md",
+          "label": "September 2025",
+          "date": "2025-09-01"
+        },
+        {
+          "file": "pricing-2026-04.md",
+          "label": "April 2026",
+          "date": "2026-04-15"
+        }
+      ]
+    },
+    {
+      "title": "Release notes",
+      "versions": [
+        {
+          "file": "release-notes-2025-08.md",
+          "label": "Up to 3.8",
+          "date": "2025-08-19"
+        },
+        {
+          "file": "release-notes-2026-03.md",
+          "label": "Up to 4.0",
+          "date": "2026-03-24"
+        }
+      ]
+    },
+    {
+      "title": "Refund and cancellation policy",
+      "versions": [
+        {
+          "file": "refund-policy-2025-01.pdf",
+          "label": "1.0",
+          "date": "2025-01-20"
+        },
+        {
+          "file": "refund-policy-2026-02.pdf",
+          "label": "2.0",
+          "date": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "title": "Service level agreement",
+      "versions": [
+        {
+          "file": "sla-2025-06.pdf",
+          "label": "June 2025",
+          "date": "2025-06-01"
+        }
+      ]
+    },
+    {
+      "title": "Support handbook",
+      "versions": [
+        {
+          "file": "support-handbook-2025-10.txt",
+          "label": "October 2025",
+          "date": "2025-10-12"
+        }
+      ]
+    },
+    {
+      "title": "Security and data overview",
+      "versions": [
+        {
+          "file": "security-2025-03.md",
+          "label": "March 2025",
+          "date": "2025-03-10"
+        },
+        {
+          "file": "security-2026-03.md",
+          "label": "March 2026",
+          "date": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "title": "Migration FAQ",
+      "versions": [
+        {
+          "file": "migration-faq-2026-05.txt",
+          "label": "May 2026",
+          "date": "2026-05-06"
+        }
+      ]
+    }
+  ]
+}

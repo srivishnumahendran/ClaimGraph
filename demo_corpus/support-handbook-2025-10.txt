@@ -1,0 +1,29 @@
+Synthetic demonstration document. Kestrel Relay is a fictional service.
+
+SUPPORT HANDBOOK
+Internal guide for the support team. Edition of 12 October 2025.
+
+1. Refund requests
+Tell annual customers that they can have a full refund within 30 days of
+payment. Approve these without asking a manager. Monthly payments are not
+refunded. Record the reason in the case notes.
+
+2. Response targets
+For Business workspaces, answer a priority 1 case within 4 business hours.
+For Team workspaces, answer a priority 1 case within one business day.
+Priority 1 means that nobody in the workspace can send or receive files.
+
+3. Lost passwords for share links
+We cannot recover a link password. Ask the sender to create a new link.
+
+4. Extending a trial
+A team lead may extend a free trial once, by up to 7 days, when the customer
+has an open technical case.
+
+5. Suspicious links
+If a guest reports a suspicious link, disable the link first and then contact
+the workspace owner. Do not open the shared files.
+
+6. Closing a workspace
+Only a workspace owner can close a workspace. Ask for the request in writing
+from the owner's registered email address.

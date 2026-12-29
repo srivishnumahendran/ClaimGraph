@@ -13,7 +13,7 @@ Versions are pinned in `backend/requirements.txt`, `frontend/package-lock.json` 
 | psycopg, pgvector (Python) | 3.3.11, 0.5.1 | Database access |
 | Alembic, SQLAlchemy | 1.20.1, 2.1.10 | Migrations only |
 | LangGraph | 1.3.6 | The investigation state machine and its loop limits |
-| Anthropic SDK | 2.25.0 | Model calls |
+| Anthropic SDK | 2.25.0 | Model calls. Tested against a local Ollama server, never against Claude |
 | MCP Python SDK | 2.4.1 | The `inspect_passage` tool, and the in-process client the agent uses to call it |
 | Prefect | 3.9.9 | Runs each ingestion attempt in the worker. No hosted account |
 | ONNX Runtime, tokenizers, NumPy | 1.23.2, 1.0.1, 2.5.5 | Embedding on the CPU |
@@ -33,7 +33,7 @@ Versions are pinned in `backend/requirements.txt`, `frontend/package-lock.json` 
 | Ruff, mypy | Lint and type checks |
 | ReportLab | Generates the synthetic PDFs |
 | GitHub Actions, gitleaks | CI and secret scanning |
-| Ollama | Optional local model server. Ran `qwen3:4b-instruct` for the recorded live evaluation |
+| Ollama | Optional local model server, v0.40.26. Ran `qwen3:4b-instruct` for the recorded live evaluation |
 
 ## Not used
 

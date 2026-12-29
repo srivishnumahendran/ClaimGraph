@@ -59,6 +59,10 @@ private reasoning is not requested, stored or shown.
 
 ## What the checks do not prove
 
+The status (supported, conflicting or insufficient) is the model's assessment of the passages it retrieved. It does not prove
+that every relevant source was examined. In the evaluation, one answer was labelled "supported" although a document the
+model never searched disagreed.
+
 A matching quotation proves where the words came from. It does not prove that they support the
 statement. The interface says so, and flags any number in a statement that is missing from its cited
 passages. Read the passage before relying on an answer.
@@ -76,6 +80,8 @@ Without a token it can read only the demo collection. A token gives access to th
 treat it as a password.
 
 ## Changing the model
+
+Only `qwen3:4b-instruct` has been tested; see [LOCAL_MODEL.md](LOCAL_MODEL.md). Claude has not.
 
 Set `CLAIMGRAPH_MODEL` to any Messages API model id. `CLAIMGRAPH_LLM_BASE_URL` can point to another
 server that speaks the same API, such as a local Ollama. Small local models sometimes write a tool call as JSON

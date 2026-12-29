@@ -19,6 +19,10 @@ LLM = fake_llm.serve()
 os.environ.update({
     "CLAIMGRAPH_DATABASE_URL": ADMIN_URL.rsplit("/", 1)[0] + "/" + DB,
     "CLAIMGRAPH_EMBEDDER": "hash",
+    "CLAIMGRAPH_AI_ENABLED": "true",
+    "CLAIMGRAPH_GLOBAL_RUNS_PER_DAY": "200",
+    "CLAIMGRAPH_RUN_WORKERS": "2",
+    "CLAIMGRAPH_RUN_QUEUE_MAX": "6",
     "CLAIMGRAPH_LLM_BASE_URL": f"http://127.0.0.1:{LLM.server_port}",
     "CLAIMGRAPH_MODEL": "scripted-test-double",
     "CLAIMGRAPH_LLM_MAX_RETRIES": "0",

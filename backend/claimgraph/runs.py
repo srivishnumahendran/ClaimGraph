@@ -274,7 +274,8 @@ def export_markdown(run: dict[str, Any]) -> str:
         out += ["## Model's interpretation (not a source statement)", "", run["interpretation"], ""]
     if run["unresolved"]:
         out += ["## Unresolved", "", run["unresolved"], ""]
-    out += ["---", "", "Quotations were matched against the stored source text. That does not prove"
-            " a passage supports a statement; read the passages. Missing evidence does not show"
-            " that a claim is false.", ""]
+    out += ["---", "", "The result is the model's judgement of the passages it found. It may have"
+            " missed other relevant text. Quotations were matched against the stored source text."
+            " That does not prove a passage supports a statement; read the passages. Missing"
+            " evidence does not show that a claim is false.", ""]
     return "\n".join(out)

@@ -8,6 +8,8 @@ ClaimGraph is a source-grounded research tool, not a truth detector. Each result
 - **Conflicting evidence**
 - **Insufficient evidence.** This does not mean that a claim is false.
 
+The label is a model's judgement of the passages it found. It does not prove that every relevant source was examined.
+
 A newer document is not treated as more authoritative than an older one.
 
 **Live demo:** not deployed yet.
@@ -28,17 +30,24 @@ A synthetic demo about a fictional service, *Kestrel Relay*, is included, so no 
 
 ## Run it
 
-You need Docker with Compose, about 1.7 GB of memory for the containers, and an Anthropic API key for the
-AI features. Search, comparison and the demo library work without a key.
+You need Docker with Compose and about 1.7 GB of memory for the containers. Search, comparison and the demo library
+work straight away. **AI answers are off until you choose a model and switch them on.**
 
 ```
-cp .env.example .env && chmod 600 .env    # then edit .env: POSTGRES_PASSWORD, ANTHROPIC_API_KEY
+cp .env.example .env && chmod 600 .env    # then set POSTGRES_PASSWORD in .env
 docker compose up -d --build --wait
 open http://127.0.0.1:58280/claimgraph/
 ```
 
-Keys go in `.env` only, which git ignores. Questions and the passages found for them are sent to the model
-provider. [Privacy and limits](docs/PRIVACY_AND_LIMITS.md) has the details.
+| AI option | Status | How to switch it on |
+|---|---|---|
+| Local `qwen3:4b-instruct` through Ollama | Tested. Needs several more GB of memory; the exact amount was not measured | [Local model](docs/LOCAL_MODEL.md) |
+| Claude through the Anthropic API | **Never tested with ClaimGraph.** Paid | Set `ANTHROPIC_API_KEY` **and** `CLAIMGRAPH_AI_ENABLED=true` in `.env`, then restart |
+
+A key alone starts nothing. By default, everyone together can ask 10 questions in 24 hours. That limits requests, not
+spending, so set a spend limit with the provider before using a paid key.
+
+Keys go in `.env` only, which git ignores. With Claude, questions and the passages found for them are sent to Anthropic. [Privacy and limits](docs/PRIVACY_AND_LIMITS.md) has the details.
 
 ## Documentation
 
@@ -48,6 +57,7 @@ provider. [Privacy and limits](docs/PRIVACY_AND_LIMITS.md) has the details.
 | [Data model](docs/DATA_MODEL.md) | Collections, versions, provenance, ingestion and "latest" |
 | [Retrieval and agent](docs/RETRIEVAL_AND_AGENT.md) | Search, agent limits, citation checks and MCP |
 | [Evaluation](docs/EVALUATION.md) | Results, failures and what they do not show |
+| [Local model](docs/LOCAL_MODEL.md) | The tested model's exact identity and how to restore it |
 | [Privacy and limits](docs/PRIVACY_AND_LIMITS.md) | What is sent, stored and deleted |
 | [Operations](docs/OPERATIONS.md) | Settings, backup, future deployment and rollback |
 | [Resource requirements](docs/RESOURCE_REQUIREMENTS.md) | Measured memory, CPU, storage and cost assumptions |
@@ -64,6 +74,7 @@ docker run -d --name claimgraph-dev-db -p 127.0.0.1:55439:5432 -e POSTGRES_USER=
 scripts/test_backend.sh                    # backend tests, in four parallel groups
 (cd frontend && npm ci && npm test && npm run build)
 scripts/check_stack.sh                     # container checks on a disposable stack
+scripts/check_safe_defaults.sh             # a key alone must not switch AI on
 ```
 
 Browser journeys are in `frontend/e2e/`. CI uses a scripted model server, never a paid API. Scripted answers
@@ -71,9 +82,17 @@ test the workflow, not answer quality.
 
 ## How well it works
 
-On 30 held-out synthetic cases, a small local model (`qwen3:4b-instruct`) answered 22 correctly, and all 57 of its
-citations matched the stored text. Claude, the default model, has not been tested yet. The test set is small and was written by the
-AI assistant that built the project. [Evaluation](docs/EVALUATION.md) lists every failure.
+A small local model (`qwen3:4b-instruct`) was tested on 30 held-out synthetic cases:
+
+- **22/30 passed the automatic checks.** That is not the same as 22 fully correct answers. One that passed says a price
+  was "reduced from $9 to $11".
+- **57/57 citations matched the stored text.** A review judged that 47 fully support their statement, 9 partly and 1 not.
+- **It missed one real conflict** by searching only one document, and labelled the answer "supported".
+- **Search found the right passage in the top five** for 29/30 (lexical), 29/30 (semantic) and 30/30 (hybrid).
+  These are similar results on a small set and do not show that one method is better.
+
+These results say nothing about Claude, which has not been tested. The test set and the review were made by the AI assistant
+that built the project. [Evaluation](docs/EVALUATION.md) lists every failure.
 
 ## Two additions beyond the core
 

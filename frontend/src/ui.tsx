@@ -4,15 +4,15 @@ import type { Doc, Outcome, Relation, Scope, Version } from "./api";
 export const OUTCOMES: Record<Outcome, { label: string; note: string; icon: string }> = {
   supported: {
     label: "Supported by the selected sources", icon: "●",
-    note: "Read the cited passages before relying on this. A citation shows where text came from, not that it proves the point.",
+    note: "This is the model's judgement of the passages it found. It may have missed other relevant text. Read the cited passages before relying on it.",
   },
   conflicting: {
     label: "Conflicting evidence", icon: "◐",
-    note: "The selected sources disagree. A newer document is not automatically the more authoritative one.",
+    note: "The model judged that the passages it found disagree. Read them to check. A newer document is not automatically the more authoritative one.",
   },
   insufficient: {
     label: "Insufficient evidence", icon: "○",
-    note: "The selected sources do not settle this. That does not show that a claim is false.",
+    note: "The model did not find passages that settle this. That does not show that a claim is false.",
   },
 };
 

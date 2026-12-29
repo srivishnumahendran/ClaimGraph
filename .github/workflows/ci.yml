@@ -61,6 +61,8 @@ jobs:
       - run: npx playwright test --project=desktop --project=mobile
         working-directory: frontend
       - run: scripts/check_stack.sh
+      - name: A key alone must not switch AI on (placeholder key, no request is made)
+        run: scripts/check_safe_defaults.sh
       - if: failure()
         run: docker compose logs --tail 100
 

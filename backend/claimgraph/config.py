@@ -44,7 +44,8 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = Field(
         default=None, validation_alias="ANTHROPIC_API_KEY"
     )
-    ai_enabled: bool = True
+    # Off until the operator turns it on. A key or server address alone starts nothing.
+    ai_enabled: bool = False
     model: str = "claude-opus-5-6"
     effort: str = "low"
     llm_base_url: str = ""
@@ -62,10 +63,10 @@ class Settings(BaseSettings):
     call_max_output_tokens: int = 6_000
 
     # Aggregate request limits
-    session_runs_per_day: int = 20
-    global_runs_per_day: int = 200
-    run_workers: int = 2
-    run_queue_max: int = 6
+    session_runs_per_day: int = 5
+    global_runs_per_day: int = 10
+    run_workers: int = 1
+    run_queue_max: int = 3
 
     @field_validator("base_path")
     @classmethod

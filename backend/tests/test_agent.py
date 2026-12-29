@@ -194,6 +194,16 @@ def test_daily_limits_and_off_switch(browser, other, demo, settings):
         admin.set_ai(True)
 
 
+def test_admin_switch_cannot_override_the_startup_setting(browser, demo, settings, capsys):
+    settings.ai_enabled = False
+    admin.set_ai(True)
+    assert "stay off" in capsys.readouterr().out
+    assert not browser.http.get("session").json()["ai"]["available"]
+    body = {"collection_id": demo, "kind": "ask", "question": "Team price"}
+    r = browser.http.post("runs", json=body)
+    assert (r.status_code, r.json()["error"]["code"]) == (503, "ai_unavailable")
+
+
 def test_one_active_run_per_session(browser, demo):
     body = {"collection_id": demo, "kind": "ask", "question": "[slow 1] Team price"}
     first = browser.http.post("runs", json=body)

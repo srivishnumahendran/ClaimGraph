@@ -59,7 +59,10 @@ def set_ai(on: bool) -> None:
         conn.execute("INSERT INTO operator_settings (key, value) VALUES ('ai_enabled', %s)"
                      " ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = now()",
                      (Jsonb(on),))
-    print(f"AI answers are now {'on' if on else 'off'}")
+    if on and not get_settings().ai_enabled:
+        print("AI answers stay off: CLAIMGRAPH_AI_ENABLED is not true. Set it in .env and restart.")
+    else:
+        print(f"AI answers are now {'on' if on else 'off'}")
 
 
 def usage() -> None:

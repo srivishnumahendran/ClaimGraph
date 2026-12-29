@@ -8,6 +8,7 @@ from pypdf import PdfReader, PdfWriter
 
 from claimgraph.agent.provider import written_call
 from claimgraph.citations import find_quote, unmatched_figures
+from claimgraph.config import Settings
 from claimgraph.diffing import compare
 from claimgraph.embeddings import OnnxEmbedder
 from claimgraph.errors import IngestError
@@ -159,3 +160,14 @@ def test_real_embedding_model():
 def test_written_call_accepts_only_known_tools(text, name):
     call = written_call(text, {"read_passage", "submit_answer"})
     assert (call.name if call else None) == name
+
+
+def test_a_key_alone_does_not_switch_ai_on(monkeypatch):
+    for name in ("AI_ENABLED", "LLM_BASE_URL", "SESSION_RUNS_PER_DAY", "GLOBAL_RUNS_PER_DAY",
+                 "RUN_WORKERS", "RUN_QUEUE_MAX"):
+        monkeypatch.delenv(f"CLAIMGRAPH_{name}", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "placeholder")
+    s = Settings()
+    assert s.llm_configured and not s.ai_enabled
+    assert (s.session_runs_per_day, s.global_runs_per_day, s.run_workers, s.run_queue_max) == (
+        5, 10, 1, 3)

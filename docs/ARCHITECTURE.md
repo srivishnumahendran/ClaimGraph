@@ -2,7 +2,7 @@
 
 ```
 browser ── /claimgraph/ ──> app (FastAPI: API + built React page)
-                             │  runs investigations (LangGraph) ──> Anthropic Messages API
+                             │  runs investigations (LangGraph) ──> model server (off by default)
                              ▼
                         PostgreSQL + pgvector  <── worker (Prefect ingestion flow, clean-up)
 ```
@@ -22,7 +22,7 @@ applies migrations and loads the demo collection.
 | Prefect | Runs each ingestion attempt as a flow of five tasks, with retries, timeouts and recorded states | `ingestion.py` |
 | LangGraph | The state machine for one investigation: investigate, act, check, conclude | `agent/graph.py` |
 | MCP | One read-only tool, `inspect_passage`. The agent calls it through an in-process MCP client | `mcp_server.py` |
-| Anthropic SDK | The only model integration | `agent/provider.py` |
+| Anthropic SDK | The only model integration. Tested with a local Ollama server, never with Claude | `agent/provider.py` |
 | Alembic | Schema migrations. SQLAlchemy is installed for Alembic only; queries are plain SQL | `backend/migrations/` |
 
 ## Decisions
@@ -39,7 +39,7 @@ applies migrations and loads the demo collection.
   settings does not break them.
 - **The evidence graph is a view of the citation rows.** It is not a graph database, a trained
   model or causal inference.
-- **Investigations run in the app process,** two at a time. One app process is assumed. A restart marks
+- **Investigations run in the app process,** one at a time by default. One app process is assumed. A restart marks
   unfinished runs as interrupted, and the user can ask again.
 - **No Redis, separate vector database, graph database or Kubernetes.** Nothing here needs them.
 

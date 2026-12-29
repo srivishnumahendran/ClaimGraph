@@ -9,6 +9,9 @@ services:
     mem_limit: 64m
   app:
     environment:
+      CLAIMGRAPH_AI_ENABLED: "true"
+      CLAIMGRAPH_RUN_WORKERS: "2"
+      CLAIMGRAPH_RUN_QUEUE_MAX: "6"
       CLAIMGRAPH_LLM_BASE_URL: http://fake-llm:8099
       CLAIMGRAPH_MODEL: scripted-test-double
       CLAIMGRAPH_LLM_PROVIDER_NAME: Scripted test server
